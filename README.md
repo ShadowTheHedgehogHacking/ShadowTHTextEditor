@@ -30,6 +30,7 @@
 * .met/.txd EN universal map and design work by TheHatedGravity
 * Uses [AfsLib](https://github.com/Sewer56/AfsLib) by Sewer56 for AFS support
 * Uses [VGAudio](https://github.com/Thealexbarney/VGAudio) by Alex Barney for ADX playback
+* Uses [NAudio](https://github.com/naudio/NAudio) by Mark Heath for audio length detection
 * Uses modified version of DarkTheme by [Otiel](https://github.com/Otiel)
 * Uses [Ookii.Dialogs](https://github.com/ookii-dialogs/ookii-dialogs-wpf) for dialogs
 

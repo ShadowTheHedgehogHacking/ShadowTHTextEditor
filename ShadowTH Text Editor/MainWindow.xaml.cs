@@ -423,6 +423,7 @@ namespace ShadowTH_Text_Editor {
                 ".met/.txd EN universal map and design work by TheHatedGravity\n" +
                 "Uses AfsLib by Sewer56 for AFS support\n" +
                 "Uses VGAudio by Alex Barney for ADX playback\n" +
+                "Uses NAudio by Mark Heath for audio length detection\n" +
                 "Uses modified version of DarkTheme by Otiel\n" +
                 "Uses Ookii.Dialogs for dialogs\n\n" +
                 "github.com/ShadowTheHedgehogHacking", "About ShadowTH Text Editor / FNT Editor");
