@@ -24,6 +24,7 @@ namespace ShadowTH_Text_Editor
         public DebugMenu()
         {
             InitializeComponent();
+            DarkTitleBar.Apply(this, ThemeHelper.CurrentSkin == Skin.Dark);
         }
 
         private void Button_CompareFNT_Click(object sender, RoutedEventArgs e)

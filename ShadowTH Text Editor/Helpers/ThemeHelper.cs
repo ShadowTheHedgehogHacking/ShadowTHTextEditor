@@ -14,6 +14,8 @@ namespace ShadowTH_Text_Editor.Helpers
 
     internal static class ThemeHelper
     {
+        public static Skin CurrentSkin { get; private set; } = Skin.Light;
+
         /// <summary>
         /// Applies the specified skin to the application resources.
         /// </summary>
@@ -32,6 +34,10 @@ namespace ShadowTH_Text_Editor.Helpers
                 default:
                     throw new NotImplementedException();
             }
+
+            CurrentSkin = skin;
+            foreach (Window window in Application.Current.Windows)
+                DarkTitleBar.Apply(window, skin == Skin.Dark);
         }
     }
 }
