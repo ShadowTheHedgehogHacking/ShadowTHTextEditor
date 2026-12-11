@@ -13,18 +13,24 @@ using System.Windows;
 namespace ShadowTH_Text_Editor
 {
     /// <summary>
-    /// Interaction logic for DebugMenu.xaml
+    /// Interaction logic for MiscMenu.xaml
     /// </summary>
-    public partial class DebugMenu : Window
+    public partial class MiscMenu : Window
     {
         private List<FNT> initialFntsOpenedState;
         private List<FNT> openedFnts;
         private AfsArchive currentAfs;
         private string lastOpenDir;
-        public DebugMenu()
+        public MiscMenu()
         {
             InitializeComponent();
             DarkTitleBar.Apply(this, ThemeHelper.CurrentSkin == Skin.Dark);
+        }
+
+        // width only resize
+        private void Window_ContentRendered(object sender, EventArgs e)
+        {
+            MinHeight = MaxHeight = ActualHeight;
         }
 
         private void Button_CompareFNT_Click(object sender, RoutedEventArgs e)

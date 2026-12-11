@@ -98,7 +98,7 @@
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button x:Name="Button_About" Height="25" Click="Button_About_Click" Width="85">About</Button>
-                        <Button x:Name="Button_DebugMenu" Margin="5"  Width="85" Height="25" Content="Debug Menu" Click="Button_DebugMenu_Click"/>
+                        <Button x:Name="Button_MiscMenu" Margin="5"  Width="85" Height="25" Content="Misc Menu" Click="Button_MiscMenu_Click"/>
                     </StackPanel>
                     <CheckBox x:Name="CheckBox_Monospaced_Text" HorizontalAlignment="Center" Content="Monospaced Subtitle Text" ToolTip="Enable for Monospaced Font in Subtitle Viewer" Unchecked="CheckBox_MonoSpace_Unchecked" Checked="CheckBox_MonoSpace_Checked"/>
                     <CheckBox x:Name="CheckBox_DarkMode" HorizontalAlignment="Center" Content="Dark Mode Theme" ToolTip="Enable for Dark Mode Theme" Unchecked="CheckBox_DarkMode_Unchecked" Checked="CheckBox_DarkMode_Checked"/>

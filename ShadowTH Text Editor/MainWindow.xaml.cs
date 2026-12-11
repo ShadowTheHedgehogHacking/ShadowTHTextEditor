@@ -15,7 +15,7 @@ using MessageBox = System.Windows.MessageBox;
 
 namespace ShadowTH_Text_Editor {
     public partial class MainWindow : Window {
-        private Window debugMenu;
+        private Window miscMenu;
         private List<FNT> initialFntsOpenedState;
         private List<FNT> openedFnts;
         private string lastOpenDir;
@@ -503,11 +503,11 @@ namespace ShadowTH_Text_Editor {
             ListBox_CurrentFNT.ScrollIntoView(entry);
         }
 
-        private void Button_DebugMenu_Click(object sender, RoutedEventArgs e)
+        private void Button_MiscMenu_Click(object sender, RoutedEventArgs e)
         {
-            debugMenu ??= new DebugMenu();
-            debugMenu.Show();
-            debugMenu.Topmost = true;
+            miscMenu ??= new MiscMenu();
+            miscMenu.Show();
+            miscMenu.Topmost = true;
         }
 
         private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
