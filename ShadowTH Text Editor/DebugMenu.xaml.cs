@@ -2,6 +2,7 @@
 using NAudio.Wave;
 using ShadowFNT;
 using ShadowFNT.Structures;
+using ShadowTH_Text_Editor.Helpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -1008,6 +1009,8 @@ namespace ShadowTH_Text_Editor
                 return;
             }
             MessageBox.Show("Files to be written:" + filesToWriteReportingString, "Report");
+            bool? detectedXbox = FontHelper.DetectXbox(lastOpenDir);
+            bool xboxFont = detectedXbox ?? MessageBox.Show("Could not detect if these fonts are GameCube or Xbox.\nAre they Xbox?", "Pick a Platform", MessageBoxButton.YesNo) == MessageBoxResult.Yes;
             foreach (FNT fnt in filesToWrite)
             {
                 try
@@ -1015,8 +1018,7 @@ namespace ShadowTH_Text_Editor
                     fnt.RecomputeAllSubtitleAddresses();
                     File.WriteAllBytes(fnt.fileName, fnt.ToBytes());
                     string prec = fnt.fileName.Remove(fnt.fileName.Length - 4);
-                    File.Copy(AppDomain.CurrentDomain.BaseDirectory + "res/EN.txd", prec + ".txd", true);
-                    File.Copy(AppDomain.CurrentDomain.BaseDirectory + "res/EN00.met", prec + "00.met", true);
+                    FontHelper.CopyUniversalFont(prec, xboxFont);
                 }
                 catch (Exception ex)
                 {

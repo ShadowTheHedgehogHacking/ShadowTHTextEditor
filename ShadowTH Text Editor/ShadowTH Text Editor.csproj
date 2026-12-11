@@ -11,12 +11,13 @@
     <RootNamespace>ShadowTH_Text_Editor</RootNamespace>
     <UseWPF>true</UseWPF>
     <ApplicationIcon>ShadowFNT.ico</ApplicationIcon>
-    <Version>1.9.3</Version>
+    <Version>1.9.4</Version>
     <Authors>dreamsyntax</Authors>
     <Company>ShadowTheHedgehogHacking</Company>
   </PropertyGroup>
   <ItemGroup>
-    <None Remove="res\EN.txd" />
+    <None Remove="res\EN_GC.txd" />
+    <None Remove="res\EN_Xbox.txd" />
     <None Remove="res\EN00.met" />
     <None Remove="res\randomizer-wordlist.txt" />
     <None Remove="ShadowFNT.ico" />
@@ -29,7 +30,10 @@
     <PackageReference Include="VGAudio" Version="2.2.1" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="res\EN.txd">
+    <Content Include="res\EN_GC.txd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="res\EN_Xbox.txd">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="res\EN00.met">

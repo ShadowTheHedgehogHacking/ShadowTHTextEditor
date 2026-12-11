@@ -51,6 +51,11 @@ namespace ShadowTH_Text_Editor {
                 return;
             }
             lastOpenDir = dialog.SelectedPath;
+            if (RadioButton_METTXDSkip.IsChecked != true) {
+                bool? isXbox = FontHelper.DetectXbox(lastOpenDir);
+                RadioButton_FontGameCube.IsChecked = isXbox == false;
+                RadioButton_FontXbox.IsChecked = isXbox == true;
+            }
             ProcessFNTS(true);
         }
 
@@ -556,6 +561,14 @@ namespace ShadowTH_Text_Editor {
                 MessageBox.Show("No changes detected. Nothing will be written.", "Report");
                 return;
             }
+            bool replaceFont = RadioButton_METTXDSkip.IsChecked != true;
+            bool xboxFont = RadioButton_FontXbox.IsChecked == true;
+            if (replaceFont && !xboxFont && RadioButton_FontGameCube.IsChecked != true)
+            {
+                MessageBox.Show("Could not detect if these fonts are GameCube or Xbox.\n" +
+                    "Pick GameCube, Xbox, or Skip .met/.txd under File Controls, then save again.", "Pick a Platform");
+                return;
+            }
             MessageBox.Show("Files to be written:" + filesToWriteReportingString, "Report");
             var customSavePath = "";
             if (CheckBox_ChooseWhereToSave.IsChecked == true) {
@@ -577,21 +590,19 @@ namespace ShadowTH_Text_Editor {
                         var newFntFilePath = customSavePath + '\\' + fnt.fileName.Split(fnt.filterString + '\\')[1];
                         Directory.CreateDirectory(Directory.GetParent(newFntFilePath).FullName);
                         File.WriteAllBytes(newFntFilePath, fnt.ToBytes());
-                        if (CheckBox_NoReplaceMetTxd.IsChecked == false)
+                        if (replaceFont)
                         {
                             string prec = newFntFilePath.Remove(newFntFilePath.Length - 4);
-                            File.Copy(AppDomain.CurrentDomain.BaseDirectory + "res/EN.txd", prec + ".txd", true);
-                            File.Copy(AppDomain.CurrentDomain.BaseDirectory + "res/EN00.met", prec + "00.met", true);
+                            FontHelper.CopyUniversalFont(prec, xboxFont);
                         }
                     }
                     else
                     {
                         File.WriteAllBytes(fnt.fileName, fnt.ToBytes());
-                        if (CheckBox_NoReplaceMetTxd.IsChecked == false)
+                        if (replaceFont)
                         {
                             string prec = fnt.fileName.Remove(fnt.fileName.Length - 4);
-                            File.Copy(AppDomain.CurrentDomain.BaseDirectory + "res/EN.txd", prec + ".txd", true);
-                            File.Copy(AppDomain.CurrentDomain.BaseDirectory + "res/EN00.met", prec + "00.met", true);
+                            FontHelper.CopyUniversalFont(prec, xboxFont);
                         }
                     }
                 } catch (Exception ex) {

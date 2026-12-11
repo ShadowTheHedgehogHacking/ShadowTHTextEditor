@@ -17,7 +17,7 @@
 ## Note:
 * By default ShadowTH uses an ampersand (&) to represent the trademark symbol (™). Our 'universal' EN locale .met file makes it so the trademark symbol is represented by the copyright symbol (©️), freeing & for use.
 * Shadow the Hedgehog only includes the letters it uses for a particular font file in the .TXD. We handle this automatically for you with EN language, overwritting any modified text's associated MET and TXD by default. If you are editing other languages you will need to manually edit MET and TXD to add any missing letters.
-* We provide a universal English (EN) MET & TXD file to support all letters. This file is used unless you uncheck `Do not replace .met and .txd`. If editing other languages, you will need to manually edit these if using letters not used by an edited fnt file.
+* We provide a universal English (EN) MET & TXD file to support all letters. Pick GameCube or Xbox before saving to use our universal EN files. Pick Skip .met/.txd to leave the existing files alone (or if editing a language other than EN)
 
 ## Projects that have used this program
 * [Shadow the Hedgehog: Reloaded](https://github.com/ShadowTheHedgehogHacking/ShdTH-Reloaded)

@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:ShadowTH_Text_Editor"
         mc:Ignorable="d"
         x:Name="CoreWindow"
-        Title="Shadow The Hedgehog Text Editor / FNT Editor v1.9.3" Height="715" Width="800" MinWidth="600" MinHeight="715" MaxWidth="800" MaxHeight="715" ResizeMode="CanResizeWithGrip" Icon="ShadowFNT.ico" SizeChanged="Window_SizeChanged" Closed="CoreWindow_Closed">
+        Title="Shadow The Hedgehog Text Editor / FNT Editor v1.9.4" Height="715" Width="800" MinWidth="600" MinHeight="715" MaxWidth="800" MaxHeight="715" ResizeMode="CanResizeWithGrip" Icon="ShadowFNT.ico" SizeChanged="Window_SizeChanged" Closed="CoreWindow_Closed">
     <DockPanel>
         <StackPanel DockPanel.Dock="Top">
             <StackPanel Orientation="Horizontal">
@@ -44,7 +44,11 @@
                             <CheckBox x:Name="CheckBox_ChooseWhereToSave" Content="Pick folder on Save" ToolTip="Lets you choose the export folder on saving FNT/AFS instead of overwritting."/>
                             <CheckBox x:Name="CheckBox_RecalculateAddresses" Margin="8,0" IsChecked="True" Content="Recalc Addresses" ToolTip="Recalculate all entry Text Addresses automatically with no assumptions about the original FNT. Recommended ON."/>
                         </StackPanel>
-                        <CheckBox x:Name="CheckBox_NoReplaceMetTxd" Content="Do not replace .met and .txd" ToolTip="Enabling disables replacing the .met and .txd with the EN universal provided version. Recommended OFF unless you know what you are doing."/>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="RadioButton_FontGameCube" GroupName="FontTarget" Content="GameCube" ToolTip="Replace the .met and .txd with the GameCube EN universal version."/>
+                            <RadioButton x:Name="RadioButton_FontXbox" GroupName="FontTarget" Margin="8,0" Content="Xbox" ToolTip="Replace the .met and .txd with the Xbox EN universal version."/>
+                            <RadioButton x:Name="RadioButton_METTXDSkip" GroupName="FontTarget" Content="Skip .met/.txd" ToolTip="Do not replace the .met and .txd with the EN universal provided version."/>
+                        </StackPanel>
                     </StackPanel>
                 </GroupBox>
             </StackPanel>
