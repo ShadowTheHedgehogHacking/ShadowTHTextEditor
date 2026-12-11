@@ -61,8 +61,8 @@ namespace ShadowTH_Text_Editor
             }
             byte[] file1 = File.ReadAllBytes(file1Picker.FileName);
             byte[] file2 = File.ReadAllBytes(file2Picker.FileName);
-            FNT fnt1 = FNT.ParseFNTFile(file1Picker.FileName, ref file1);
-            FNT fnt2 = FNT.ParseFNTFile(file2Picker.FileName, ref file2);
+            FNT fnt1 = FntHelper.Parse(file1Picker.FileName, ref file1);
+            FNT fnt2 = FntHelper.Parse(file2Picker.FileName, ref file2);
             String differenceLog = "";
             for (int i = 0; i < fnt1.GetEntryTableCount(); i++)
             {
@@ -170,8 +170,8 @@ namespace ShadowTH_Text_Editor
             for (int i = 0; i < foundFnts.Length; i++)
             {
                 byte[] readFile = File.ReadAllBytes(foundFnts[i]);
-                FNT newFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
-                FNT originalFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
+                FNT newFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
+                FNT originalFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
 
                 openedFnts.Add(newFnt);
                 initialFntsOpenedState.Add(originalFnt);
@@ -283,8 +283,8 @@ namespace ShadowTH_Text_Editor
             for (int i = 0; i < foundFnts.Length; i++)
             {
                 byte[] readFile = File.ReadAllBytes(foundFnts[i]);
-                FNT newFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
-                FNT originalFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
+                FNT newFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
+                FNT originalFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
 
                 openedFnts.Add(newFnt);
                 initialFntsOpenedState.Add(originalFnt);
@@ -340,8 +340,8 @@ namespace ShadowTH_Text_Editor
             for (int i = 0; i < foundFnts.Length; i++)
             {
                 byte[] readFile = File.ReadAllBytes(foundFnts[i]);
-                FNT newFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
-                FNT originalFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
+                FNT newFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
+                FNT originalFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
 
                 openedFnts.Add(newFnt);
                 initialFntsOpenedState.Add(originalFnt);
@@ -707,8 +707,8 @@ namespace ShadowTH_Text_Editor
             for (int i = 0; i < foundFnts.Length; i++)
             {
                 byte[] readFile = File.ReadAllBytes(foundFnts[i]);
-                FNT newFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
-                FNT originalFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
+                FNT newFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
+                FNT originalFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
 
                 openedFnts.Add(newFnt);
                 initialFntsOpenedState.Add(originalFnt);
@@ -875,8 +875,8 @@ namespace ShadowTH_Text_Editor
             for (int i = 0; i < foundFnts.Length; i++)
             {
                 byte[] readFile = File.ReadAllBytes(foundFnts[i]);
-                FNT newFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
-                FNT originalFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
+                FNT newFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
+                FNT originalFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
 
                 openedFnts.Add(newFnt);
                 initialFntsOpenedState.Add(originalFnt);
@@ -974,8 +974,8 @@ namespace ShadowTH_Text_Editor
             for (int i = 0; i < foundFnts.Length; i++)
             {
                 byte[] readFile = File.ReadAllBytes(foundFnts[i]);
-                FNT newFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
-                FNT originalFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
+                FNT newFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
+                FNT originalFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
 
                 openedFnts.Add(newFnt);
                 initialFntsOpenedState.Add(originalFnt);
@@ -1016,7 +1016,8 @@ namespace ShadowTH_Text_Editor
                 return;
             }
             MessageBox.Show("Files to be written:" + filesToWriteReportingString, "Report");
-            bool? detectedXbox = FontHelper.DetectXbox(lastOpenDir);
+            bool replaceFont = filesToWrite.Exists(f => !f.IsE3);
+            bool? detectedXbox = replaceFont ? FontHelper.DetectXbox(lastOpenDir) : false;
             bool xboxFont = detectedXbox ?? MessageBox.Show("Could not detect if these fonts are GameCube or Xbox.\nAre they Xbox?", "Pick a Platform", MessageBoxButton.YesNo) == MessageBoxResult.Yes;
             foreach (FNT fnt in filesToWrite)
             {
@@ -1024,8 +1025,11 @@ namespace ShadowTH_Text_Editor
                 {
                     fnt.RecomputeAllSubtitleAddresses();
                     File.WriteAllBytes(fnt.fileName, fnt.ToBytes());
-                    string prec = fnt.fileName.Remove(fnt.fileName.Length - 4);
-                    FontHelper.CopyUniversalFont(prec, xboxFont);
+                    if (!fnt.IsE3)
+                    {
+                        string prec = fnt.fileName.Remove(fnt.fileName.Length - 4);
+                        FontHelper.CopyUniversalFont(prec, xboxFont);
+                    }
                 }
                 catch (Exception ex)
                 {

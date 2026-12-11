@@ -66,8 +66,8 @@ namespace ShadowTH_Text_Editor {
             string[] foundFnts = Directory.GetFiles(lastOpenDir, "*_" + localeSwitcher.Substring(localeSwitcher.Length - 2) + ".fnt", SearchOption.AllDirectories);
             for (int i = 0; i < foundFnts.Length; i++) {
                 byte[] readFile = File.ReadAllBytes(foundFnts[i]);
-                FNT newFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
-                FNT originalFnt = FNT.ParseFNTFile(foundFnts[i], ref readFile, lastOpenDir);
+                FNT newFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
+                FNT originalFnt = FntHelper.Parse(foundFnts[i], ref readFile, lastOpenDir);
 
                 openedFnts.Add(newFnt);
                 initialFntsOpenedState.Add(originalFnt);
@@ -562,7 +562,7 @@ namespace ShadowTH_Text_Editor {
                 MessageBox.Show("No changes detected. Nothing will be written.", "Report");
                 return;
             }
-            bool replaceFont = RadioButton_METTXDSkip.IsChecked != true;
+            bool replaceFont = RadioButton_METTXDSkip.IsChecked != true && filesToWrite.Exists(f => !f.IsE3);
             bool xboxFont = RadioButton_FontXbox.IsChecked == true;
             if (replaceFont && !xboxFont && RadioButton_FontGameCube.IsChecked != true)
             {
@@ -591,7 +591,7 @@ namespace ShadowTH_Text_Editor {
                         var newFntFilePath = customSavePath + '\\' + fnt.fileName.Split(fnt.filterString + '\\')[1];
                         Directory.CreateDirectory(Directory.GetParent(newFntFilePath).FullName);
                         File.WriteAllBytes(newFntFilePath, fnt.ToBytes());
-                        if (replaceFont)
+                        if (replaceFont && !fnt.IsE3)
                         {
                             string prec = newFntFilePath.Remove(newFntFilePath.Length - 4);
                             FontHelper.CopyUniversalFont(prec, xboxFont);
@@ -600,7 +600,7 @@ namespace ShadowTH_Text_Editor {
                     else
                     {
                         File.WriteAllBytes(fnt.fileName, fnt.ToBytes());
-                        if (replaceFont)
+                        if (replaceFont && !fnt.IsE3)
                         {
                             string prec = fnt.fileName.Remove(fnt.fileName.Length - 4);
                             FontHelper.CopyUniversalFont(prec, xboxFont);
@@ -619,13 +619,13 @@ namespace ShadowTH_Text_Editor {
                 {
                     var newFntFilePath = customSavePath + '\\' + filesToWrite[i].fileName.Split(filesToWrite[i].filterString + '\\')[1];
                     byte[] readFile = File.ReadAllBytes(newFntFilePath);
-                    FNT replacementFnt = FNT.ParseFNTFile(newFntFilePath, ref readFile, lastOpenDir);
+                    FNT replacementFnt = FntHelper.Parse(newFntFilePath, ref readFile, lastOpenDir);
                     initialFntsOpenedState.RemoveAt(replacementIndexes[i]);
                     initialFntsOpenedState.Insert(replacementIndexes[i], replacementFnt);
                 } else
                 {
                     byte[] readFile = File.ReadAllBytes(filesToWrite[i].fileName);
-                    FNT replacementFnt = FNT.ParseFNTFile(filesToWrite[i].fileName, ref readFile, lastOpenDir);
+                    FNT replacementFnt = FntHelper.Parse(filesToWrite[i].fileName, ref readFile, lastOpenDir);
                     initialFntsOpenedState.RemoveAt(replacementIndexes[i]);
                     initialFntsOpenedState.Insert(replacementIndexes[i], replacementFnt);
                 }
